@@ -84,6 +84,16 @@
     "mock_data_fallback": true,
     "instructions": "Create a custom hook 'useOptimizationResult' that handles loading, error, and data states. If API fails or key is missing, allow a 'Load Demo Data' option for testing."
   },
+  "testing_attributes": {
+    "required": true,
+    "format": "kebab-case",
+    "examples": {
+      "api_input": "data-testid='api-key-input-partition-a'",
+      "fetch_button": "data-testid='fetch-results-button-partition-b'",
+      "metric_card": "data-testid='metric-card-total-distance'",
+      "route_row": "data-testid='route-row-vehicle-1'"
+    }
+  },
   "implementation_steps": [
     "STEP 1: Setup global styles (fonts, dark mode colors) in index.css.",
     "STEP 2: Create 'PartitionContainer' component that accepts 'partitionId' ('A' or 'B') to style uniquely (blue vs purple).",
