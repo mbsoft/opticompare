@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException, Query
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,10 +6,10 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional, Any, Dict
 import uuid
 from datetime import datetime, timezone
-
+import httpx
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -25,11 +25,16 @@ app = FastAPI()
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
 
 # Define Models
 class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
+    model_config = ConfigDict(extra="ignore")
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
     timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -37,34 +42,139 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
-# Add your routes to the router instead of directly to app
+class OptimizationRequest(BaseModel):
+    request_id: str
+    api_key: str
+
+class OptimizationMetrics(BaseModel):
+    total_distance: float = 0
+    total_duration: float = 0
+    total_vehicles: int = 0
+    total_jobs: int = 0
+    unassigned_jobs: int = 0
+    routes: List[Dict[str, Any]] = []
+    raw_result: Optional[Dict[str, Any]] = None
+
+# Routes
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "OptiCompare API - NextBillion.ai Optimization Comparison Tool"}
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
     status_dict = input.model_dump()
     status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
     doc = status_obj.model_dump()
     doc['timestamp'] = doc['timestamp'].isoformat()
-    
     _ = await db.status_checks.insert_one(doc)
     return status_obj
 
 @api_router.get("/status", response_model=List[StatusCheck])
 async def get_status_checks():
-    # Exclude MongoDB's _id field from the query results
     status_checks = await db.status_checks.find({}, {"_id": 0}).to_list(1000)
-    
-    # Convert ISO string timestamps back to datetime objects
     for check in status_checks:
         if isinstance(check['timestamp'], str):
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
     return status_checks
+
+@api_router.get("/optimization/result")
+async def get_optimization_result(
+    request_id: str = Query(..., description="NextBillion.ai request ID"),
+    api_key: str = Query(..., description="NextBillion.ai API key")
+):
+    """
+    Fetch optimization result from NextBillion.ai API and parse metrics
+    """
+    try:
+        url = f"https://api.nextbillion.io/optimization/v2/result?id={request_id}&key={api_key}"
+        
+        async with httpx.AsyncClient(timeout=30.0) as http_client:
+            response = await http_client.get(url)
+            
+            if response.status_code != 200:
+                raise HTTPException(
+                    status_code=response.status_code,
+                    detail=f"NextBillion.ai API error: {response.text}"
+                )
+            
+            data = response.json()
+            
+            # Check for API errors
+            if data.get("status") == "Error" or "error" in data:
+                error_msg = data.get("message", data.get("error", "Unknown error from API"))
+                raise HTTPException(status_code=400, detail=error_msg)
+            
+            # Parse the result
+            result = data.get("result", data)
+            
+            # Extract metrics
+            metrics = parse_optimization_metrics(result)
+            metrics["raw_result"] = data
+            
+            return metrics
+            
+    except httpx.TimeoutException:
+        raise HTTPException(status_code=504, detail="Request to NextBillion.ai API timed out")
+    except httpx.RequestError as e:
+        raise HTTPException(status_code=502, detail=f"Failed to connect to NextBillion.ai API: {str(e)}")
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error fetching optimization result: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+def parse_optimization_metrics(result: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Parse optimization result and extract key metrics
+    """
+    metrics = {
+        "total_distance": 0,
+        "total_duration": 0,
+        "total_vehicles": 0,
+        "total_jobs": 0,
+        "unassigned_jobs": 0,
+        "routes": []
+    }
+    
+    # Handle different response structures
+    routes = result.get("routes", [])
+    summary = result.get("summary", {})
+    unassigned = result.get("unassigned", [])
+    
+    # If summary exists, use it
+    if summary:
+        metrics["total_distance"] = summary.get("distance", summary.get("total_distance", 0))
+        metrics["total_duration"] = summary.get("duration", summary.get("total_duration", 0))
+        metrics["total_vehicles"] = summary.get("routes", summary.get("total_routes", len(routes)))
+        metrics["total_jobs"] = summary.get("jobs", summary.get("total_jobs", 0))
+        metrics["unassigned_jobs"] = summary.get("unassigned", len(unassigned))
+    
+    # Process routes
+    for idx, route in enumerate(routes):
+        route_metrics = {
+            "vehicle_id": route.get("vehicle", route.get("vehicle_id", f"Vehicle {idx + 1}")),
+            "distance": route.get("distance", 0),
+            "duration": route.get("duration", 0),
+            "stops": len(route.get("steps", route.get("activities", []))),
+            "geometry": route.get("geometry", None),
+            "steps": route.get("steps", route.get("activities", []))
+        }
+        
+        # If summary doesn't exist, calculate from routes
+        if not summary:
+            metrics["total_distance"] += route_metrics["distance"]
+            metrics["total_duration"] += route_metrics["duration"]
+        
+        metrics["routes"].append(route_metrics)
+    
+    # Set vehicle count from routes if not in summary
+    if not summary:
+        metrics["total_vehicles"] = len(routes)
+        metrics["total_jobs"] = sum(r.get("stops", 0) for r in metrics["routes"])
+    
+    metrics["unassigned_jobs"] = len(unassigned)
+    
+    return metrics
 
 # Include the router in the main app
 app.include_router(api_router)
@@ -76,13 +186,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
 
 @app.on_event("shutdown")
 async def shutdown_db_client():

@@ -1,34 +1,125 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* OptiCompare App Styles */
+
+.App {
+  min-height: 100vh;
+  background-color: #050505;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Metric value styling */
+.metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Label styling */
+.metric-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #71717A;
+  letter-spacing: 0.05em;
 }
 
-.App-link {
-    color: #61dafb;
+/* Header styling */
+.partition-header {
+  font-family: 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Glass header effect */
+.glass-header {
+  backdrop-filter: blur(12px);
+  background: rgba(5, 5, 5, 0.8);
+  border-bottom: 1px solid #27272A;
+}
+
+/* Custom input styling */
+.custom-input {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  background: #121212;
+  border: 1px solid #27272A;
+  transition: border-color 0.2s ease;
+}
+
+.custom-input:focus {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+/* Button hover effects */
+.fetch-btn {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  font-size: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.fetch-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Chart container */
+.chart-container {
+  background: rgba(18, 18, 18, 0.5);
+  border: 1px dashed #27272A;
+  border-radius: 0.25rem;
+}
+
+/* Route table row hover */
+.route-row {
+  transition: background-color 0.15s ease;
+}
+
+.route-row:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Comparison highlight */
+.comparison-better {
+  color: #10B981;
+}
+
+.comparison-worse {
+  color: #EF4444;
+}
+
+.comparison-equal {
+  color: #A1A1AA;
+}
+
+/* Loading skeleton animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #121212 25%, #1a1a1a 50%, #121212 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Scrollbar for partition containers */
+.partition-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.partition-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.partition-scroll::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 2px;
 }
