@@ -1,0 +1,105 @@
+{
+  "brand_identity": {
+    "name": "OptiCompare",
+    "persona": "E1: The Anti-AI Designer",
+    "tone": "Technical, Precision, High-Contrast, Data-Dense",
+    "description": "A high-performance logistics comparison tool for developers and analysts."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Barlow Condensed, sans-serif",
+      "body": "Manrope, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "font_imports": [
+      "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Manrope:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    ],
+    "rules": {
+      "headings": "uppercase tracking-tight font-bold",
+      "subheadings": "text-muted-foreground text-xs uppercase tracking-widest",
+      "body": "leading-relaxed",
+      "labels": "font-mono text-[10px] text-muted-foreground uppercase"
+    }
+  },
+  "colors": {
+    "mode": "dark",
+    "palette": {
+      "background": "#050505",
+      "surface": "#0A0A0A",
+      "surface_highlight": "#121212",
+      "border": "#27272A",
+      "primary_a": "#3B82F6",
+      "primary_b": "#A855F7",
+      "accent": "#10B981",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#A1A1AA",
+      "text_muted": "#52525B",
+      "error": "#EF4444"
+    },
+    "gradients": {
+      "partition_a": "linear-gradient(180deg, rgba(59, 130, 246, 0.05) 0%, rgba(5, 5, 5, 0) 100%)",
+      "partition_b": "linear-gradient(180deg, rgba(168, 85, 247, 0.05) 0%, rgba(5, 5, 5, 0) 100%)"
+    }
+  },
+  "layout_strategy": {
+    "type": "split-screen-comparison",
+    "grid_system": "grid grid-cols-1 lg:grid-cols-2 gap-4 h-screen overflow-hidden",
+    "spacing": {
+      "container_padding": "p-4 md:p-6",
+      "component_gap": "gap-4",
+      "internal_padding": "p-4"
+    },
+    "containers": {
+      "partition": "h-full flex flex-col bg-surface border border-border rounded-lg overflow-hidden relative",
+      "scroll_area": "flex-1 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent"
+    }
+  },
+  "components": {
+    "shadcn_customization": {
+      "radius": "0.25rem",
+      "border": "1px solid #27272A",
+      "shadow": "none",
+      "inputs": "bg-surface_highlight border-border focus:ring-1 focus:ring-primary_a/50 font-mono text-sm",
+      "buttons": "uppercase tracking-widest font-bold text-xs h-9"
+    },
+    "specific_components": {
+      "metric_card": {
+        "style": "bg-surface_highlight border border-border p-4 flex flex-col gap-1 hover:border-primary_a/30 transition-colors",
+        "value_text": "text-2xl font-mono font-bold tracking-tight",
+        "label_text": "text-[10px] text-muted-foreground uppercase"
+      },
+      "comparison_chart": {
+        "wrapper": "w-full h-[200px] mt-4 bg-surface_highlight/50 border border-dashed border-border rounded p-2"
+      }
+    }
+  },
+  "visual_enhancers": {
+    "borders": "Use 'border-r' or 'border-b' to separate sections instead of margins where possible.",
+    "grid_lines": "Optional background grid pattern using 'bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]'",
+    "glass_headers": "backdrop-blur-md bg-background/80 border-b border-border z-10 sticky top-0"
+  },
+  "data_fetching": {
+    "api_endpoint": "https://api.nextbillion.io/optimization/v2/result?id={request_id}&key={api_key}",
+    "method": "GET",
+    "mock_data_fallback": true,
+    "instructions": "Create a custom hook 'useOptimizationResult' that handles loading, error, and data states. If API fails or key is missing, allow a 'Load Demo Data' option for testing."
+  },
+  "implementation_steps": [
+    "STEP 1: Setup global styles (fonts, dark mode colors) in index.css.",
+    "STEP 2: Create 'PartitionContainer' component that accepts 'partitionId' ('A' or 'B') to style uniquely (blue vs purple).",
+    "STEP 3: Build 'InputSection' with API Key and Request ID fields.",
+    "STEP 4: Create 'MetricsGrid' component to display summary stats (Distance, Duration, Vehicles).",
+    "STEP 5: Implement 'RouteTable' using Shadcn Table for detailed breakdown.",
+    "STEP 6: Add 'ComparisonView' that only appears when both A and B have data. Use Recharts BarChart.",
+    "STEP 7: Integrate API fetching logic."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for main backgrounds, only for subtle highlights.",
+    "Ensure all text inputs have clear focus states.",
+    "Use Skeleton loaders when fetching data.",
+    "Keep the UI 'dense' - minimize whitespace between metric values and labels."
+  ],
+  "image_assets": {
+      "logo": "placeholder-logo-opticompare"
+  }
+}
