@@ -85,14 +85,12 @@ const ComparisonDashboard = () => {
                 <span className="description-badge badge-purple">{labelB}</span>
               </div>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { label: "Distance", aVal: dataA.total_distance, bVal: dataB.total_distance, unit: "m", lowerBetter: true },
                 { label: "Duration", aVal: dataA.total_duration, bVal: dataB.total_duration, unit: "s", lowerBetter: true },
                 { label: "Vehicles", aVal: dataA.total_vehicles, bVal: dataB.total_vehicles, unit: "", lowerBetter: true },
                 { label: "Cost", aVal: dataA.total_cost, bVal: dataB.total_cost, unit: "", lowerBetter: true },
-                { label: "Utilization", aVal: dataA.utilization_percent, bVal: dataB.utilization_percent, unit: "%", lowerBetter: false, isPercent: true },
-                { label: "Cost/kg", aVal: dataA.cost_per_kg, bVal: dataB.cost_per_kg, unit: "", lowerBetter: true, isDecimal: true },
               ].map((item) => {
                 const indicator = getComparisonIndicator(item.aVal, item.bVal, item.lowerBetter);
                 return (
@@ -102,17 +100,9 @@ const ComparisonDashboard = () => {
                     </div>
                     <div className="flex items-center justify-between">
                       <div className="text-sm font-semibold font-mono">
-                        <span className="text-blue-600">
-                          {item.isDecimal 
-                            ? (item.aVal?.toFixed(2) || "0.00")
-                            : (item.aVal?.toLocaleString() || 0)}
-                        </span>
+                        <span className="text-blue-600">{item.aVal?.toLocaleString() || 0}</span>
                         <span className="text-slate-300 mx-2">vs</span>
-                        <span className="text-purple-600">
-                          {item.isDecimal 
-                            ? (item.bVal?.toFixed(2) || "0.00")
-                            : (item.bVal?.toLocaleString() || 0)}
-                        </span>
+                        <span className="text-purple-600">{item.bVal?.toLocaleString() || 0}</span>
                         {item.unit && <span className="text-slate-400 ml-1 text-xs">{item.unit}</span>}
                       </div>
                       {indicator && (

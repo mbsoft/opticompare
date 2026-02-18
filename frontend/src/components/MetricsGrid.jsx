@@ -1,4 +1,4 @@
-import { Truck, Route, Clock, DollarSign, AlertTriangle, TrendingUp, TrendingDown, Minus, Percent, Scale } from "lucide-react";
+import { Truck, Route, Clock, DollarSign, AlertTriangle, TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
   const formatDuration = (seconds) => {
@@ -51,8 +51,8 @@ const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
   };
 
   const colorConfig = {
-    blue: { text: "text-blue-600", bg: "bg-blue-50", border: "border-blue-100", highlight: "bg-blue-100" },
-    purple: { text: "text-purple-600", bg: "bg-purple-50", border: "border-purple-100", highlight: "bg-purple-100" },
+    blue: { text: "text-blue-600", bg: "bg-blue-50", border: "border-blue-100" },
+    purple: { text: "text-purple-600", bg: "bg-purple-50", border: "border-purple-100" },
   };
 
   const colors = colorConfig[primaryColor];
@@ -90,23 +90,6 @@ const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
       icon: DollarSign,
       lowerIsBetter: true,
     },
-    {
-      label: "Utilization",
-      value: `${data.utilization_percent || 0}%`,
-      rawValue: data.utilization_percent,
-      otherRawValue: otherData?.utilization_percent,
-      icon: Percent,
-      lowerIsBetter: false,
-      isHighlight: true,
-    },
-    {
-      label: "Cost/kg",
-      value: data.cost_per_kg?.toFixed(2) || "0.00",
-      rawValue: data.cost_per_kg,
-      otherRawValue: otherData?.cost_per_kg,
-      icon: Scale,
-      lowerIsBetter: true,
-    },
   ];
 
   // Add unassigned if present
@@ -124,17 +107,17 @@ const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
 
   return (
     <div 
-      className="grid grid-cols-2 md:grid-cols-3 gap-3"
+      className="grid grid-cols-2 gap-3"
       data-testid={`metrics-grid-partition-${partitionId.toLowerCase()}`}
     >
       {metrics.map((metric) => (
         <div
           key={metric.label}
-          className={`metric-card p-4 ${metric.isWarning ? "border-amber-200 bg-amber-50/50" : ""} ${metric.isHighlight ? colors.highlight + " " + colors.border : ""}`}
+          className={`metric-card p-4 ${metric.isWarning ? "border-amber-200 bg-amber-50/50" : ""}`}
           data-testid={`metric-card-${metric.label.toLowerCase().replace(/\s+/g, "-")}-partition-${partitionId.toLowerCase()}`}
         >
           <div className="flex items-center justify-between mb-3">
-            <div className={`w-8 h-8 ${metric.isWarning ? "bg-amber-100" : metric.isHighlight ? "bg-white" : colors.bg} rounded-lg flex items-center justify-center`}>
+            <div className={`w-8 h-8 ${metric.isWarning ? "bg-amber-100" : colors.bg} rounded-lg flex items-center justify-center`}>
               <metric.icon className={`w-4 h-4 ${metric.isWarning ? "text-amber-600" : colors.text}`} />
             </div>
             {getComparisonIcon(metric.rawValue, metric.otherRawValue, metric.lowerIsBetter)}
