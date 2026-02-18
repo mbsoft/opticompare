@@ -157,47 +157,77 @@ def parse_optimization_metrics(result: Dict[str, Any]) -> Dict[str, Any]:
         metrics["total_cost"] = summary.get("cost", summary.get("total_cost", 0))
         metrics["unassigned_jobs"] = summary.get("unassigned", len(unassigned))
     
+    total_pickup_load = 0
+    total_vehicle_capacity = 0
+    
     # Process routes
     for idx, route in enumerate(routes):
         route_cost = route.get("cost", 0)
         
-        # Extract load/amount from route - can be array or single value
-        route_load = 0
+        # Get vehicle capacity
         route_capacity = 0
         
-        # Try to get load from route directly
-        if "amount" in route:
-            amount = route.get("amount", [])
-            route_load = sum(amount) if isinstance(amount, list) else amount
-        elif "load" in route:
-            load = route.get("load", [])
-            route_load = sum(load) if isinstance(load, list) else load
-        
-        # Try to get capacity from vehicle info in route
+        # Try to get capacity from vehicle info
         vehicle_info = route.get("vehicle_data", route.get("vehicle_info", {}))
         if isinstance(vehicle_info, dict):
             capacity = vehicle_info.get("capacity", vehicle_info.get("amount", []))
             route_capacity = sum(capacity) if isinstance(capacity, list) else capacity
         
-        # Also check steps/activities for load information
+        # Also check for capacity directly in route
+        if route_capacity == 0:
+            capacity = route.get("capacity", route.get("vehicle_capacity", []))
+            if capacity:
+                route_capacity = sum(capacity) if isinstance(capacity, list) else capacity
+        
+        # Track load at end of pickup phase
+        pickup_end_load = 0
         steps = route.get("steps", route.get("activities", []))
-        for step in steps:
+        
+        # Go through steps to find load at end of pickup phase
+        last_pickup_index = -1
+        for i, step in enumerate(steps):
             if isinstance(step, dict):
-                # Get load from step
-                step_load = step.get("load", step.get("amount", []))
-                if isinstance(step_load, list) and step_load:
-                    # Take max load seen during route as approximate usage
-                    step_load_sum = sum(step_load)
-                    if step_load_sum > route_load:
-                        route_load = step_load_sum
+                step_type = step.get("type", "").lower()
+                # Mark last pickup activity
+                if step_type in ["pickup", "pickupshipment", "pickup_shipment"]:
+                    last_pickup_index = i
+        
+        # Get load at the end of pickup phase
+        if last_pickup_index >= 0 and last_pickup_index < len(steps):
+            last_pickup_step = steps[last_pickup_index]
+            if isinstance(last_pickup_step, dict):
+                # Load after this pickup
+                step_load = last_pickup_step.get("load", last_pickup_step.get("amount", []))
+                if isinstance(step_load, list):
+                    pickup_end_load = sum(step_load)
+                else:
+                    pickup_end_load = step_load or 0
+        
+        # If no pickup phase found, try to get max load from any step
+        if pickup_end_load == 0:
+            for step in steps:
+                if isinstance(step, dict):
+                    step_load = step.get("load", step.get("amount", []))
+                    if isinstance(step_load, list):
+                        current_load = sum(step_load)
+                    else:
+                        current_load = step_load or 0
+                    if current_load > pickup_end_load:
+                        pickup_end_load = current_load
+        
+        # Calculate route utilization
+        route_utilization = 0
+        if route_capacity > 0:
+            route_utilization = round((pickup_end_load / route_capacity) * 100, 1)
         
         route_metrics = {
             "vehicle_id": route.get("vehicle", route.get("vehicle_id", f"Vehicle {idx + 1}")),
             "distance": route.get("distance", 0),
             "duration": route.get("duration", 0),
             "cost": route_cost,
-            "load": route_load,
+            "load": pickup_end_load,
             "capacity": route_capacity,
+            "utilization": route_utilization,
             "stops": len(steps),
             "geometry": route.get("geometry", None),
             "steps": steps
@@ -209,8 +239,8 @@ def parse_optimization_metrics(result: Dict[str, Any]) -> Dict[str, Any]:
             metrics["total_duration"] += route_metrics["duration"]
             metrics["total_cost"] += route_cost
         
-        metrics["total_load"] += route_load
-        metrics["total_capacity"] += route_capacity
+        total_pickup_load += pickup_end_load
+        total_vehicle_capacity += route_capacity
         
         metrics["routes"].append(route_metrics)
     
@@ -219,17 +249,16 @@ def parse_optimization_metrics(result: Dict[str, Any]) -> Dict[str, Any]:
         metrics["total_vehicles"] = len(routes)
     
     metrics["unassigned_jobs"] = len(unassigned)
+    metrics["total_load"] = total_pickup_load
+    metrics["total_capacity"] = total_vehicle_capacity
     
-    # Calculate utilization percentage
-    if metrics["total_capacity"] > 0:
-        metrics["utilization_percent"] = round((metrics["total_load"] / metrics["total_capacity"]) * 100, 1)
-    elif metrics["total_load"] > 0:
-        # If capacity not available but load is, estimate based on typical utilization
-        metrics["utilization_percent"] = round((metrics["total_load"] / (metrics["total_load"] * 1.25)) * 100, 1)
+    # Calculate overall utilization percentage based on capacity used at end of pickup phase
+    if total_vehicle_capacity > 0:
+        metrics["utilization_percent"] = round((total_pickup_load / total_vehicle_capacity) * 100, 1)
     
     # Calculate cost per kg
-    if metrics["total_load"] > 0:
-        metrics["cost_per_kg"] = round(metrics["total_cost"] / metrics["total_load"], 2)
+    if total_pickup_load > 0:
+        metrics["cost_per_kg"] = round(metrics["total_cost"] / total_pickup_load, 2)
     
     return metrics
 
