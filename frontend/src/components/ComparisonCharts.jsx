@@ -34,9 +34,9 @@ const ComparisonCharts = ({ dataA, dataB }) => {
       "Partition B": dataB?.total_vehicles || 0,
     },
     {
-      metric: "Jobs",
-      "Partition A": dataA?.total_jobs || 0,
-      "Partition B": dataB?.total_jobs || 0,
+      metric: "Cost",
+      "Partition A": dataA?.total_cost || 0,
+      "Partition B": dataB?.total_cost || 0,
     },
   ];
 
@@ -66,7 +66,7 @@ const ComparisonCharts = ({ dataA, dataB }) => {
   const maxDistance = Math.max(dataA?.total_distance || 0, dataB?.total_distance || 0);
   const maxDuration = Math.max(dataA?.total_duration || 0, dataB?.total_duration || 0);
   const maxVehicles = Math.max(dataA?.total_vehicles || 0, dataB?.total_vehicles || 0);
-  const maxJobs = Math.max(dataA?.total_jobs || 0, dataB?.total_jobs || 0);
+  const maxCost = Math.max(dataA?.total_cost || 0, dataB?.total_cost || 0);
   const maxRouteCount = Math.max(dataA?.routes?.length || 0, dataB?.routes?.length || 0);
 
   const radarData = [
@@ -86,9 +86,9 @@ const ComparisonCharts = ({ dataA, dataB }) => {
       B: normalizeValue(dataB?.total_vehicles || 0, maxVehicles),
     },
     {
-      metric: "Jobs",
-      A: normalizeValue(dataA?.total_jobs || 0, maxJobs),
-      B: normalizeValue(dataB?.total_jobs || 0, maxJobs),
+      metric: "Cost",
+      A: normalizeValue(dataA?.total_cost || 0, maxCost),
+      B: normalizeValue(dataB?.total_cost || 0, maxCost),
     },
     {
       metric: "Routes",
