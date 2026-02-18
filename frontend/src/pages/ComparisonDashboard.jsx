@@ -78,7 +78,7 @@ const ComparisonDashboard = () => {
                 { label: "Distance", aVal: dataA.total_distance, bVal: dataB.total_distance, unit: "m", lowerBetter: true },
                 { label: "Duration", aVal: dataA.total_duration, bVal: dataB.total_duration, unit: "s", lowerBetter: true },
                 { label: "Vehicles", aVal: dataA.total_vehicles, bVal: dataB.total_vehicles, unit: "", lowerBetter: true },
-                { label: "Jobs", aVal: dataA.total_jobs, bVal: dataB.total_jobs, unit: "", lowerBetter: false },
+                { label: "Cost", aVal: dataA.total_cost, bVal: dataB.total_cost, unit: "", lowerBetter: true },
               ].map((item) => {
                 const indicator = getComparisonIndicator(item.aVal, item.bVal, item.lowerBetter);
                 return (

@@ -1,4 +1,4 @@
-import { Truck, Route, Clock, MapPin, AlertTriangle, TrendingUp, TrendingDown, Minus } from "lucide-react";
+import { Truck, Route, Clock, DollarSign, AlertTriangle, TrendingUp, TrendingDown, Minus } from "lucide-react";
 
 const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
   const formatDuration = (seconds) => {
@@ -81,12 +81,12 @@ const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
       lowerIsBetter: true,
     },
     {
-      label: "Total Jobs",
-      value: data.total_jobs || 0,
-      rawValue: data.total_jobs,
-      otherRawValue: otherData?.total_jobs,
-      icon: MapPin,
-      lowerIsBetter: false,
+      label: "Total Cost",
+      value: data.total_cost?.toLocaleString() || 0,
+      rawValue: data.total_cost,
+      otherRawValue: otherData?.total_cost,
+      icon: DollarSign,
+      lowerIsBetter: true,
     },
   ];
 

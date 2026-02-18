@@ -50,7 +50,7 @@ class OptimizationMetrics(BaseModel):
     total_distance: float = 0
     total_duration: float = 0
     total_vehicles: int = 0
-    total_jobs: int = 0
+    total_cost: float = 0
     unassigned_jobs: int = 0
     routes: List[Dict[str, Any]] = []
     raw_result: Optional[Dict[str, Any]] = None
@@ -131,7 +131,7 @@ def parse_optimization_metrics(result: Dict[str, Any]) -> Dict[str, Any]:
         "total_distance": 0,
         "total_duration": 0,
         "total_vehicles": 0,
-        "total_jobs": 0,
+        "total_cost": 0,
         "unassigned_jobs": 0,
         "routes": []
     }
@@ -146,15 +146,17 @@ def parse_optimization_metrics(result: Dict[str, Any]) -> Dict[str, Any]:
         metrics["total_distance"] = summary.get("distance", summary.get("total_distance", 0))
         metrics["total_duration"] = summary.get("duration", summary.get("total_duration", 0))
         metrics["total_vehicles"] = summary.get("routes", summary.get("total_routes", len(routes)))
-        metrics["total_jobs"] = summary.get("jobs", summary.get("total_jobs", 0))
+        metrics["total_cost"] = summary.get("cost", summary.get("total_cost", 0))
         metrics["unassigned_jobs"] = summary.get("unassigned", len(unassigned))
     
     # Process routes
     for idx, route in enumerate(routes):
+        route_cost = route.get("cost", 0)
         route_metrics = {
             "vehicle_id": route.get("vehicle", route.get("vehicle_id", f"Vehicle {idx + 1}")),
             "distance": route.get("distance", 0),
             "duration": route.get("duration", 0),
+            "cost": route_cost,
             "stops": len(route.get("steps", route.get("activities", []))),
             "geometry": route.get("geometry", None),
             "steps": route.get("steps", route.get("activities", []))
@@ -164,13 +166,13 @@ def parse_optimization_metrics(result: Dict[str, Any]) -> Dict[str, Any]:
         if not summary:
             metrics["total_distance"] += route_metrics["distance"]
             metrics["total_duration"] += route_metrics["duration"]
+            metrics["total_cost"] += route_cost
         
         metrics["routes"].append(route_metrics)
     
     # Set vehicle count from routes if not in summary
     if not summary:
         metrics["total_vehicles"] = len(routes)
-        metrics["total_jobs"] = sum(r.get("stops", 0) for r in metrics["routes"])
     
     metrics["unassigned_jobs"] = len(unassigned)
     
