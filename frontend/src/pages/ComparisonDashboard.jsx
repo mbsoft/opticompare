@@ -9,6 +9,19 @@ const ComparisonDashboard = () => {
   const [descriptionA, setDescriptionA] = useState("");
   const [descriptionB, setDescriptionB] = useState("");
 
+  const formatDistance = (meters) => {
+    if (!meters) return "0";
+    return (meters / 1000).toFixed(1);
+  };
+
+  const formatDuration = (seconds) => {
+    if (!seconds) return "0m";
+    const hrs = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    if (hrs > 0) return `${hrs}h ${mins}m`;
+    return `${mins}m`;
+  };
+
   const getComparisonIndicator = (valueA, valueB, lowerIsBetter = true) => {
     if (!valueA || !valueB) return null;
     
@@ -87,8 +100,8 @@ const ComparisonDashboard = () => {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { label: "Distance", aVal: dataA.total_distance, bVal: dataB.total_distance, unit: "m", lowerBetter: true },
-                { label: "Duration", aVal: dataA.total_duration, bVal: dataB.total_duration, unit: "s", lowerBetter: true },
+                { label: "Distance", aVal: dataA.total_distance, bVal: dataB.total_distance, unit: "km", lowerBetter: true, formatter: formatDistance },
+                { label: "Duration", aVal: dataA.total_duration, bVal: dataB.total_duration, unit: "", lowerBetter: true, formatter: formatDuration },
                 { label: "Vehicles", aVal: dataA.total_vehicles, bVal: dataB.total_vehicles, unit: "", lowerBetter: true },
                 { label: "Cost", aVal: dataA.total_cost, bVal: dataB.total_cost, unit: "", lowerBetter: true },
               ].map((item) => {
@@ -100,9 +113,13 @@ const ComparisonDashboard = () => {
                     </div>
                     <div className="flex items-center justify-between">
                       <div className="text-sm font-semibold font-mono">
-                        <span className="text-blue-600">{item.aVal?.toLocaleString() || 0}</span>
+                        <span className="text-blue-600">
+                          {item.formatter ? item.formatter(item.aVal) : (item.aVal?.toLocaleString() || 0)}
+                        </span>
                         <span className="text-slate-300 mx-2">vs</span>
-                        <span className="text-purple-600">{item.bVal?.toLocaleString() || 0}</span>
+                        <span className="text-purple-600">
+                          {item.formatter ? item.formatter(item.bVal) : (item.bVal?.toLocaleString() || 0)}
+                        </span>
                         {item.unit && <span className="text-slate-400 ml-1 text-xs">{item.unit}</span>}
                       </div>
                       {indicator && (
