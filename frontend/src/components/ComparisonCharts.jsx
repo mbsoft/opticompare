@@ -38,16 +38,6 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
       [labelA]: dataA?.total_cost || 0,
       [labelB]: dataB?.total_cost || 0,
     },
-    {
-      metric: "Utilization %",
-      [labelA]: dataA?.utilization_percent || 0,
-      [labelB]: dataB?.utilization_percent || 0,
-    },
-    {
-      metric: "Cost/kg",
-      [labelA]: dataA?.cost_per_kg || 0,
-      [labelB]: dataB?.cost_per_kg || 0,
-    },
   ];
 
   // Prepare route comparison data
@@ -97,11 +87,6 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
       metric: "Cost",
       A: normalizeValue(dataA?.total_cost || 0, maxCost),
       B: normalizeValue(dataB?.total_cost || 0, maxCost),
-    },
-    {
-      metric: "Utilization",
-      A: dataA?.utilization_percent || 0,
-      B: dataB?.utilization_percent || 0,
     },
     {
       metric: "Routes",

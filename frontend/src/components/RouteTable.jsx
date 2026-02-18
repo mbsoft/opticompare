@@ -6,7 +6,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Truck, MapPin, Route, Clock, Percent } from "lucide-react";
+import { Truck, MapPin, Route, Clock } from "lucide-react";
 
 const RouteTable = ({ routes, partitionId, primaryColor }) => {
   const formatDuration = (seconds) => {
@@ -26,12 +26,6 @@ const RouteTable = ({ routes, partitionId, primaryColor }) => {
       return `${(meters / 1000).toFixed(1)} km`;
     }
     return `${meters.toFixed(0)} m`;
-  };
-
-  const getUtilizationColor = (utilization) => {
-    if (utilization >= 80) return "text-emerald-600 bg-emerald-50";
-    if (utilization >= 50) return "text-amber-600 bg-amber-50";
-    return "text-red-500 bg-red-50";
   };
 
   const colorConfig = {
@@ -88,12 +82,6 @@ const RouteTable = ({ routes, partitionId, primaryColor }) => {
                   Stops
                 </div>
               </TableHead>
-              <TableHead className="text-xs text-slate-500 font-medium h-10">
-                <div className="flex items-center gap-2">
-                  <Percent className="w-3.5 h-3.5" />
-                  Utilization
-                </div>
-              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -114,11 +102,6 @@ const RouteTable = ({ routes, partitionId, primaryColor }) => {
                 </TableCell>
                 <TableCell className="font-mono text-sm text-slate-600">
                   {route.stops || 0}
-                </TableCell>
-                <TableCell>
-                  <span className={`font-mono text-xs font-semibold px-2 py-1 rounded ${getUtilizationColor(route.utilization || 0)}`}>
-                    {route.utilization || 0}%
-                  </span>
                 </TableCell>
               </TableRow>
             ))}
