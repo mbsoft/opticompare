@@ -1,19 +1,20 @@
 import { useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
-import { Loader2, Key, Hash, Download, AlertCircle, Route } from "lucide-react";
+import { Loader2, Key, Hash, Download, AlertCircle, Route, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Textarea } from "@/components/ui/textarea";
 import MetricsGrid from "@/components/MetricsGrid";
 import RouteTable from "@/components/RouteTable";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
 
-const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColor }) => {
+const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColor, description, setDescription }) => {
   const [apiKey, setApiKey] = useState("");
   const [requestId, setRequestId] = useState("");
   const [loading, setLoading] = useState(false);
@@ -21,20 +22,28 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
 
   const colorConfig = {
     blue: {
-      gradient: "partition-a-gradient",
-      border: "border-blue-500/30",
-      borderHover: "hover:border-blue-500/50",
-      text: "text-blue-400",
-      bg: "bg-blue-500",
-      ring: "focus:ring-blue-500/50",
+      gradient: "partition-a",
+      border: "border-blue-200",
+      borderHover: "hover:border-blue-300",
+      text: "text-blue-600",
+      textLight: "text-blue-500",
+      bg: "bg-gradient-to-br from-blue-500 to-blue-600",
+      bgLight: "bg-blue-50",
+      ring: "focus:ring-blue-500/20 focus:border-blue-400",
+      btnClass: "btn-primary-a",
+      badge: "badge-blue",
     },
     purple: {
-      gradient: "partition-b-gradient",
-      border: "border-purple-500/30",
-      borderHover: "hover:border-purple-500/50",
-      text: "text-purple-400",
-      bg: "bg-purple-500",
-      ring: "focus:ring-purple-500/50",
+      gradient: "partition-b",
+      border: "border-purple-200",
+      borderHover: "hover:border-purple-300",
+      text: "text-purple-600",
+      textLight: "text-purple-500",
+      bg: "bg-gradient-to-br from-purple-500 to-purple-600",
+      bgLight: "bg-purple-50",
+      ring: "focus:ring-purple-500/20 focus:border-purple-400",
+      btnClass: "btn-primary-b",
+      badge: "badge-purple",
     },
   };
 
@@ -62,7 +71,7 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
       });
 
       setData(response.data);
-      toast.success(`Results loaded for Partition ${partitionId}`);
+      toast.success(`Results loaded for ${description || `Partition ${partitionId}`}`);
     } catch (err) {
       const errorMsg = err.response?.data?.detail || err.message || "Failed to fetch results";
       setError(errorMsg);
@@ -75,26 +84,26 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
   const clearResults = () => {
     setData(null);
     setError(null);
-    toast.info(`Partition ${partitionId} cleared`);
+    toast.info(`${description || `Partition ${partitionId}`} cleared`);
   };
 
   return (
     <div
-      className={`flex flex-col bg-[#0A0A0A] border border-[#27272A] rounded-lg overflow-hidden ${colors.gradient}`}
+      className={`flex flex-col bg-white rounded-2xl shadow-sm overflow-hidden ${colors.gradient} card-hover`}
       data-testid={`partition-container-${partitionId.toLowerCase()}`}
     >
       {/* Partition Header */}
-      <div className="glass-header px-4 py-3 flex items-center justify-between">
+      <div className="px-5 py-4 flex items-center justify-between border-b border-slate-100">
         <div className="flex items-center gap-3">
-          <div className={`w-8 h-8 ${colors.bg} rounded flex items-center justify-center`}>
+          <div className={`w-10 h-10 ${colors.bg} rounded-xl flex items-center justify-center shadow-lg`}>
             <span className="text-white font-bold text-sm">{partitionId}</span>
           </div>
           <div>
-            <h2 className={`partition-header text-sm ${colors.text}`}>
-              Partition {partitionId}
+            <h2 className={`partition-header text-base ${colors.text}`}>
+              {description || `Partition ${partitionId}`}
             </h2>
-            <p className="text-[10px] text-zinc-500 font-mono uppercase tracking-wider">
-              {data ? "Results Loaded" : "Enter credentials"}
+            <p className="text-xs text-slate-400 font-medium">
+              {data ? "Results Loaded" : "Enter credentials to fetch"}
             </p>
           </div>
         </div>
@@ -103,7 +112,7 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
             variant="ghost"
             size="sm"
             onClick={clearResults}
-            className="text-xs text-zinc-500 hover:text-white"
+            className="text-xs text-slate-400 hover:text-slate-600 hover:bg-slate-100"
             data-testid={`clear-button-partition-${partitionId.toLowerCase()}`}
           >
             Clear
@@ -112,47 +121,64 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
       </div>
 
       {/* Input Section */}
-      <div className="p-4 border-b border-[#27272A] space-y-3">
+      <div className="p-5 border-b border-slate-100 space-y-4">
+        {/* Description Field */}
         <div className="space-y-2">
-          <Label className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono flex items-center gap-2">
-            <Key className="w-3 h-3" />
-            API Key
+          <Label className="text-xs text-slate-500 font-medium flex items-center gap-2">
+            <FileText className="w-3.5 h-3.5" />
+            Description (Optional)
           </Label>
-          <Input
-            type="password"
-            placeholder="Enter NextBillion.ai API Key"
-            value={apiKey}
-            onChange={(e) => setApiKey(e.target.value)}
-            className={`custom-input h-9 ${colors.ring}`}
-            data-testid={`api-key-input-partition-${partitionId.toLowerCase()}`}
+          <Textarea
+            placeholder={`e.g., "Scenario 1 - Morning Routes" or "Test Run #42"`}
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className={`custom-input min-h-[60px] resize-none ${colors.ring}`}
+            data-testid={`description-input-partition-${partitionId.toLowerCase()}`}
           />
         </div>
 
-        <div className="space-y-2">
-          <Label className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono flex items-center gap-2">
-            <Hash className="w-3 h-3" />
-            Request ID
-          </Label>
-          <Input
-            type="text"
-            placeholder="Enter Request ID"
-            value={requestId}
-            onChange={(e) => setRequestId(e.target.value)}
-            className={`custom-input h-9 ${colors.ring}`}
-            data-testid={`request-id-input-partition-${partitionId.toLowerCase()}`}
-          />
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label className="text-xs text-slate-500 font-medium flex items-center gap-2">
+              <Key className="w-3.5 h-3.5" />
+              API Key
+            </Label>
+            <Input
+              type="password"
+              placeholder="Enter API Key"
+              value={apiKey}
+              onChange={(e) => setApiKey(e.target.value)}
+              className={`custom-input h-10 ${colors.ring}`}
+              data-testid={`api-key-input-partition-${partitionId.toLowerCase()}`}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-xs text-slate-500 font-medium flex items-center gap-2">
+              <Hash className="w-3.5 h-3.5" />
+              Request ID
+            </Label>
+            <Input
+              type="text"
+              placeholder="Enter Request ID"
+              value={requestId}
+              onChange={(e) => setRequestId(e.target.value)}
+              className={`custom-input h-10 ${colors.ring}`}
+              data-testid={`request-id-input-partition-${partitionId.toLowerCase()}`}
+            />
+          </div>
         </div>
 
         <Button
           onClick={fetchResults}
           disabled={loading}
-          className={`w-full fetch-btn h-9 ${colors.bg} hover:opacity-90`}
+          className={`w-full fetch-btn h-11 text-white ${colors.btnClass}`}
           data-testid={`fetch-results-button-partition-${partitionId.toLowerCase()}`}
         >
           {loading ? (
             <>
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              Fetching...
+              Fetching Results...
             </>
           ) : (
             <>
@@ -164,28 +190,28 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
       </div>
 
       {/* Results Section */}
-      <ScrollArea className="flex-1 h-[400px] partition-scroll">
-        <div className="p-4">
+      <ScrollArea className="flex-1 h-[380px] partition-scroll">
+        <div className="p-5">
           {loading && (
             <div className="space-y-4" data-testid={`loading-skeleton-partition-${partitionId.toLowerCase()}`}>
               <div className="grid grid-cols-2 gap-3">
                 {[1, 2, 3, 4].map((i) => (
-                  <Skeleton key={i} className="h-20 bg-[#121212]" />
+                  <Skeleton key={i} className="h-24 bg-slate-100 rounded-xl" />
                 ))}
               </div>
-              <Skeleton className="h-40 bg-[#121212]" />
+              <Skeleton className="h-40 bg-slate-100 rounded-xl" />
             </div>
           )}
 
           {error && !loading && (
             <div 
-              className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-lg"
+              className="flex items-start gap-3 p-4 bg-red-50 border border-red-100 rounded-xl"
               data-testid={`error-message-partition-${partitionId.toLowerCase()}`}
             >
-              <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
+              <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm text-red-400 font-medium">Error Loading Results</p>
-                <p className="text-xs text-red-400/70 mt-1">{error}</p>
+                <p className="text-sm text-red-700 font-semibold">Error Loading Results</p>
+                <p className="text-xs text-red-500 mt-1">{error}</p>
               </div>
             </div>
           )}
@@ -195,18 +221,18 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
               className="text-center py-12"
               data-testid={`empty-state-partition-${partitionId.toLowerCase()}`}
             >
-              <div className={`w-16 h-16 mx-auto mb-4 rounded-full bg-[#121212] flex items-center justify-center border border-[#27272A]`}>
-                <Route className={`w-8 h-8 ${colors.text}`} />
+              <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl ${colors.bgLight} flex items-center justify-center`}>
+                <Route className={`w-8 h-8 ${colors.textLight}`} />
               </div>
-              <p className="text-zinc-500 text-sm mb-2">No Results Yet</p>
-              <p className="text-zinc-600 text-xs">
+              <p className="text-slate-600 font-semibold mb-1">No Results Yet</p>
+              <p className="text-slate-400 text-sm">
                 Enter your API key and Request ID to fetch optimization results
               </p>
             </div>
           )}
 
           {!loading && data && (
-            <div className="space-y-4" data-testid={`results-partition-${partitionId.toLowerCase()}`}>
+            <div className="space-y-5 animate-fadeIn" data-testid={`results-partition-${partitionId.toLowerCase()}`}>
               {/* Metrics Grid */}
               <MetricsGrid 
                 data={data} 

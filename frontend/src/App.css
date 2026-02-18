@@ -2,12 +2,11 @@
 
 .App {
   min-height: 100vh;
-  background-color: #050505;
 }
 
 /* Metric value styling */
 .metric-value {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -16,60 +15,62 @@
 
 /* Label styling */
 .metric-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  color: #71717A;
-  letter-spacing: 0.05em;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b;
+  letter-spacing: 0.01em;
 }
 
 /* Header styling */
 .partition-header {
-  font-family: 'Barlow Condensed', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-/* Glass header effect */
-.glass-header {
-  backdrop-filter: blur(12px);
-  background: rgba(5, 5, 5, 0.8);
-  border-bottom: 1px solid #27272A;
+/* Section title */
+.section-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  color: #1e293b;
 }
 
 /* Custom input styling */
 .custom-input {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Inter', sans-serif;
   font-size: 0.875rem;
-  background: #121212;
-  border: 1px solid #27272A;
-  transition: border-color 0.2s ease;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  transition: all 0.2s ease;
 }
 
 .custom-input:focus {
-  border-color: rgba(59, 130, 246, 0.5);
-  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2);
+  background: white;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.custom-input::placeholder {
+  color: #94a3b8;
 }
 
 /* Button hover effects */
 .fetch-btn {
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 700;
-  font-size: 0.75rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
   transition: all 0.2s ease;
-}
-
-.fetch-btn:hover {
-  transform: translateY(-1px);
+  border-radius: 10px;
 }
 
 /* Chart container */
 .chart-container {
-  background: rgba(18, 18, 18, 0.5);
-  border: 1px dashed #27272A;
-  border-radius: 0.25rem;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
 }
 
 /* Route table row hover */
@@ -78,20 +79,20 @@
 }
 
 .route-row:hover {
-  background-color: rgba(59, 130, 246, 0.05);
+  background-color: #f8fafc;
 }
 
 /* Comparison highlight */
 .comparison-better {
-  color: #10B981;
+  color: #059669;
 }
 
 .comparison-worse {
-  color: #EF4444;
+  color: #dc2626;
 }
 
 .comparison-equal {
-  color: #A1A1AA;
+  color: #64748b;
 }
 
 /* Loading skeleton animation */
@@ -105,14 +106,14 @@
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #121212 25%, #1a1a1a 50%, #121212 75%);
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
 
 /* Scrollbar for partition containers */
 .partition-scroll::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 
 .partition-scroll::-webkit-scrollbar-track {
@@ -120,6 +121,15 @@
 }
 
 .partition-scroll::-webkit-scrollbar-thumb {
-  background: #3f3f46;
-  border-radius: 2px;
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+/* Description badge */
+.description-badge {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
 }

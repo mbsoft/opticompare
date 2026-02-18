@@ -15,28 +15,28 @@ import {
 } from "recharts";
 import { BarChart3, Target } from "lucide-react";
 
-const ComparisonCharts = ({ dataA, dataB }) => {
+const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
   // Prepare bar chart data
   const barChartData = [
     {
       metric: "Distance (km)",
-      "Partition A": (dataA?.total_distance || 0) / 1000,
-      "Partition B": (dataB?.total_distance || 0) / 1000,
+      [labelA]: (dataA?.total_distance || 0) / 1000,
+      [labelB]: (dataB?.total_distance || 0) / 1000,
     },
     {
       metric: "Duration (min)",
-      "Partition A": (dataA?.total_duration || 0) / 60,
-      "Partition B": (dataB?.total_duration || 0) / 60,
+      [labelA]: (dataA?.total_duration || 0) / 60,
+      [labelB]: (dataB?.total_duration || 0) / 60,
     },
     {
       metric: "Vehicles",
-      "Partition A": dataA?.total_vehicles || 0,
-      "Partition B": dataB?.total_vehicles || 0,
+      [labelA]: dataA?.total_vehicles || 0,
+      [labelB]: dataB?.total_vehicles || 0,
     },
     {
       metric: "Cost",
-      "Partition A": dataA?.total_cost || 0,
-      "Partition B": dataB?.total_cost || 0,
+      [labelA]: dataA?.total_cost || 0,
+      [labelB]: dataB?.total_cost || 0,
     },
   ];
 
@@ -50,10 +50,8 @@ const ComparisonCharts = ({ dataA, dataB }) => {
   for (let i = 0; i < maxRoutes; i++) {
     routeComparisonData.push({
       route: `Route ${i + 1}`,
-      "A Distance": ((dataA?.routes?.[i]?.distance || 0) / 1000).toFixed(2),
-      "B Distance": ((dataB?.routes?.[i]?.distance || 0) / 1000).toFixed(2),
-      "A Duration": ((dataA?.routes?.[i]?.duration || 0) / 60).toFixed(1),
-      "B Duration": ((dataB?.routes?.[i]?.duration || 0) / 60).toFixed(1),
+      [`${labelA}`]: ((dataA?.routes?.[i]?.distance || 0) / 1000).toFixed(2),
+      [`${labelB}`]: ((dataB?.routes?.[i]?.distance || 0) / 1000).toFixed(2),
     });
   }
 
@@ -100,10 +98,10 @@ const ComparisonCharts = ({ dataA, dataB }) => {
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-[#0A0A0A] border border-[#27272A] rounded p-3 shadow-lg">
-          <p className="text-xs text-zinc-400 font-mono uppercase mb-2">{label}</p>
+        <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-lg">
+          <p className="text-xs text-slate-500 font-medium mb-2">{label}</p>
           {payload.map((entry, index) => (
-            <p key={index} className="text-sm font-mono" style={{ color: entry.color }}>
+            <p key={index} className="text-sm font-semibold" style={{ color: entry.color }}>
               {entry.name}: {typeof entry.value === 'number' ? entry.value.toFixed(2) : entry.value}
             </p>
           ))}
@@ -115,48 +113,57 @@ const ComparisonCharts = ({ dataA, dataB }) => {
 
   return (
     <div 
-      className="space-y-6"
+      className="space-y-6 animate-fadeIn"
       data-testid="comparison-charts"
     >
       {/* Overview Comparison */}
-      <div className="bg-[#0A0A0A] border border-[#27272A] rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#27272A] flex items-center gap-2">
-          <BarChart3 className="w-4 h-4 text-zinc-500" />
-          <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400">
-            Metrics Comparison
-          </h3>
+      <div className="comparison-section overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-3">
+          <div className="w-9 h-9 bg-amber-50 rounded-lg flex items-center justify-center">
+            <BarChart3 className="w-4.5 h-4.5 text-amber-600" />
+          </div>
+          <div>
+            <h3 className="section-title text-base">
+              Metrics Comparison
+            </h3>
+            <p className="text-xs text-slate-400">
+              <span className="text-blue-500 font-medium">{labelA}</span>
+              {" vs "}
+              <span className="text-purple-500 font-medium">{labelB}</span>
+            </p>
+          </div>
         </div>
-        <div className="p-4" data-testid="bar-chart-container">
+        <div className="p-5" data-testid="bar-chart-container">
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={barChartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis 
                 dataKey="metric" 
-                tick={{ fill: '#71717A', fontSize: 11, fontFamily: 'JetBrains Mono' }}
-                axisLine={{ stroke: '#27272A' }}
+                tick={{ fill: '#64748b', fontSize: 12, fontFamily: 'Inter' }}
+                axisLine={{ stroke: '#e2e8f0' }}
               />
               <YAxis 
-                tick={{ fill: '#71717A', fontSize: 11, fontFamily: 'JetBrains Mono' }}
-                axisLine={{ stroke: '#27272A' }}
+                tick={{ fill: '#64748b', fontSize: 12, fontFamily: 'Inter' }}
+                axisLine={{ stroke: '#e2e8f0' }}
               />
               <Tooltip content={<CustomTooltip />} />
               <Legend 
                 wrapperStyle={{ 
                   paddingTop: '20px',
-                  fontFamily: 'JetBrains Mono',
-                  fontSize: '11px'
+                  fontFamily: 'Inter',
+                  fontSize: '13px'
                 }}
               />
               <Bar 
-                dataKey="Partition A" 
-                fill="#3B82F6" 
-                radius={[4, 4, 0, 0]}
+                dataKey={labelA}
+                fill="#3b82f6" 
+                radius={[6, 6, 0, 0]}
                 maxBarSize={50}
               />
               <Bar 
-                dataKey="Partition B" 
-                fill="#A855F7" 
-                radius={[4, 4, 0, 0]}
+                dataKey={labelB}
+                fill="#a855f7" 
+                radius={[6, 6, 0, 0]}
                 maxBarSize={50}
               />
             </BarChart>
@@ -166,48 +173,53 @@ const ComparisonCharts = ({ dataA, dataB }) => {
 
       {/* Route-wise Comparison */}
       {routeComparisonData.length > 0 && (
-        <div className="bg-[#0A0A0A] border border-[#27272A] rounded-lg overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#27272A] flex items-center gap-2">
-            <Target className="w-4 h-4 text-zinc-500" />
-            <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400">
-              Route-wise Distance Comparison (km)
-            </h3>
+        <div className="comparison-section overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-3">
+            <div className="w-9 h-9 bg-emerald-50 rounded-lg flex items-center justify-center">
+              <Target className="w-4.5 h-4.5 text-emerald-600" />
+            </div>
+            <div>
+              <h3 className="section-title text-base">
+                Route-wise Distance Comparison
+              </h3>
+              <p className="text-xs text-slate-400">
+                Distance in kilometers per route
+              </p>
+            </div>
           </div>
-          <div className="p-4" data-testid="route-comparison-chart-container">
+          <div className="p-5" data-testid="route-comparison-chart-container">
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={routeComparisonData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#27272A" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                 <XAxis 
                   dataKey="route" 
-                  tick={{ fill: '#71717A', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                  axisLine={{ stroke: '#27272A' }}
+                  tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'Inter' }}
+                  axisLine={{ stroke: '#e2e8f0' }}
                 />
                 <YAxis 
-                  tick={{ fill: '#71717A', fontSize: 10, fontFamily: 'JetBrains Mono' }}
-                  axisLine={{ stroke: '#27272A' }}
-                  label={{ value: 'km', angle: -90, position: 'insideLeft', fill: '#71717A', fontSize: 10 }}
+                  tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'Inter' }}
+                  axisLine={{ stroke: '#e2e8f0' }}
+                  label={{ value: 'km', angle: -90, position: 'insideLeft', fill: '#64748b', fontSize: 11 }}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Legend 
                   wrapperStyle={{ 
                     paddingTop: '15px',
-                    fontFamily: 'JetBrains Mono',
-                    fontSize: '10px'
+                    fontFamily: 'Inter',
+                    fontSize: '12px'
                   }}
                 />
                 <Bar 
-                  dataKey="A Distance" 
-                  fill="#3B82F6" 
-                  radius={[2, 2, 0, 0]}
+                  dataKey={labelA}
+                  fill="#3b82f6" 
+                  radius={[4, 4, 0, 0]}
                   maxBarSize={40}
-                  name="Partition A"
                 />
                 <Bar 
-                  dataKey="B Distance" 
-                  fill="#A855F7" 
-                  radius={[2, 2, 0, 0]}
+                  dataKey={labelB}
+                  fill="#a855f7" 
+                  radius={[4, 4, 0, 0]}
                   maxBarSize={40}
-                  name="Partition B"
                 />
               </BarChart>
             </ResponsiveContainer>
@@ -216,55 +228,59 @@ const ComparisonCharts = ({ dataA, dataB }) => {
       )}
 
       {/* Radar Comparison */}
-      <div className="bg-[#0A0A0A] border border-[#27272A] rounded-lg overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#27272A] flex items-center gap-2">
-          <Target className="w-4 h-4 text-zinc-500" />
-          <h3 className="text-xs font-bold uppercase tracking-widest text-zinc-400">
-            Normalized Performance Radar
-          </h3>
+      <div className="comparison-section overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-3">
+          <div className="w-9 h-9 bg-indigo-50 rounded-lg flex items-center justify-center">
+            <Target className="w-4.5 h-4.5 text-indigo-600" />
+          </div>
+          <div>
+            <h3 className="section-title text-base">
+              Performance Overview
+            </h3>
+            <p className="text-xs text-slate-400">
+              Normalized comparison (0-100 scale)
+            </p>
+          </div>
         </div>
-        <div className="p-4 flex justify-center" data-testid="radar-chart-container">
+        <div className="p-5 flex justify-center" data-testid="radar-chart-container">
           <ResponsiveContainer width="100%" height={350}>
             <RadarChart data={radarData}>
-              <PolarGrid stroke="#27272A" />
+              <PolarGrid stroke="#e2e8f0" />
               <PolarAngleAxis 
                 dataKey="metric" 
-                tick={{ fill: '#71717A', fontSize: 11, fontFamily: 'JetBrains Mono' }}
+                tick={{ fill: '#64748b', fontSize: 12, fontFamily: 'Inter' }}
               />
               <PolarRadiusAxis 
                 angle={30} 
                 domain={[0, 100]}
-                tick={{ fill: '#52525B', fontSize: 9, fontFamily: 'JetBrains Mono' }}
+                tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'Inter' }}
               />
               <Radar
-                name="Partition A"
+                name={labelA}
                 dataKey="A"
-                stroke="#3B82F6"
-                fill="#3B82F6"
-                fillOpacity={0.3}
+                stroke="#3b82f6"
+                fill="#3b82f6"
+                fillOpacity={0.25}
+                strokeWidth={2}
               />
               <Radar
-                name="Partition B"
+                name={labelB}
                 dataKey="B"
-                stroke="#A855F7"
-                fill="#A855F7"
-                fillOpacity={0.3}
+                stroke="#a855f7"
+                fill="#a855f7"
+                fillOpacity={0.25}
+                strokeWidth={2}
               />
               <Legend 
                 wrapperStyle={{ 
                   paddingTop: '20px',
-                  fontFamily: 'JetBrains Mono',
-                  fontSize: '11px'
+                  fontFamily: 'Inter',
+                  fontSize: '13px'
                 }}
               />
               <Tooltip content={<CustomTooltip />} />
             </RadarChart>
           </ResponsiveContainer>
-        </div>
-        <div className="px-4 pb-4">
-          <p className="text-[10px] text-zinc-600 font-mono text-center">
-            Values normalized to percentage (0-100) for comparison
-          </p>
         </div>
       </div>
     </div>
