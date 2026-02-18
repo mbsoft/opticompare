@@ -75,7 +75,6 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
   const maxDuration = Math.max(dataA?.total_duration || 0, dataB?.total_duration || 0);
   const maxVehicles = Math.max(dataA?.total_vehicles || 0, dataB?.total_vehicles || 0);
   const maxCost = Math.max(dataA?.total_cost || 0, dataB?.total_cost || 0);
-  const maxUtilization = Math.max(dataA?.utilization_percent || 0, dataB?.utilization_percent || 0);
   const maxRouteCount = Math.max(dataA?.routes?.length || 0, dataB?.routes?.length || 0);
 
   const radarData = [
