@@ -24,12 +24,12 @@ const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
     if (!otherData || otherValue === undefined || otherValue === null) return "";
     
     const diff = value - otherValue;
-    if (Math.abs(diff) < 0.01) return "text-slate-500";
+    if (Math.abs(diff) < 0.01) return "text-zinc-400";
     
     if (lowerIsBetter) {
-      return diff < 0 ? "text-emerald-600" : "text-red-500";
+      return diff < 0 ? "text-emerald-400" : "text-red-400";
     } else {
-      return diff > 0 ? "text-emerald-600" : "text-red-500";
+      return diff > 0 ? "text-emerald-400" : "text-red-400";
     }
   };
 
@@ -37,22 +37,22 @@ const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
     if (!otherData || otherValue === undefined || otherValue === null) return null;
     
     const diff = value - otherValue;
-    if (Math.abs(diff) < 0.01) return <Minus className="w-3.5 h-3.5 text-slate-400" />;
+    if (Math.abs(diff) < 0.01) return <Minus className="w-3.5 h-3.5 text-zinc-500" />;
     
     if (lowerIsBetter) {
       return diff < 0 
-        ? <TrendingDown className="w-3.5 h-3.5 text-emerald-500" />
-        : <TrendingUp className="w-3.5 h-3.5 text-red-500" />;
+        ? <TrendingDown className="w-3.5 h-3.5 text-emerald-400" />
+        : <TrendingUp className="w-3.5 h-3.5 text-red-400" />;
     } else {
       return diff > 0 
-        ? <TrendingUp className="w-3.5 h-3.5 text-emerald-500" />
-        : <TrendingDown className="w-3.5 h-3.5 text-red-500" />;
+        ? <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
+        : <TrendingDown className="w-3.5 h-3.5 text-red-400" />;
     }
   };
 
   const colorConfig = {
-    blue: { text: "text-blue-600", bg: "bg-blue-50", border: "border-blue-100" },
-    purple: { text: "text-purple-600", bg: "bg-purple-50", border: "border-purple-100" },
+    blue: { text: "text-blue-400", bg: "bg-blue-500/10", border: "border-blue-500/20" },
+    purple: { text: "text-purple-400", bg: "bg-purple-500/10", border: "border-purple-500/20" },
   };
 
   const colors = colorConfig[primaryColor];
@@ -113,16 +113,16 @@ const MetricsGrid = ({ data, otherData, partitionId, primaryColor }) => {
       {metrics.map((metric) => (
         <div
           key={metric.label}
-          className={`metric-card p-4 ${metric.isWarning ? "border-amber-200 bg-amber-50/50" : ""}`}
+          className={`metric-card p-4 ${metric.isWarning ? "border-amber-500/20 bg-amber-500/5" : ""}`}
           data-testid={`metric-card-${metric.label.toLowerCase().replace(/\s+/g, "-")}-partition-${partitionId.toLowerCase()}`}
         >
           <div className="flex items-center justify-between mb-3">
-            <div className={`w-8 h-8 ${metric.isWarning ? "bg-amber-100" : colors.bg} rounded-lg flex items-center justify-center`}>
-              <metric.icon className={`w-4 h-4 ${metric.isWarning ? "text-amber-600" : colors.text}`} />
+            <div className={`w-8 h-8 ${metric.isWarning ? "bg-amber-500/10" : colors.bg} rounded-lg flex items-center justify-center`}>
+              <metric.icon className={`w-4 h-4 ${metric.isWarning ? "text-amber-400" : colors.text}`} />
             </div>
             {getComparisonIcon(metric.rawValue, metric.otherRawValue, metric.lowerIsBetter)}
           </div>
-          <div className={`metric-value ${metric.isWarning ? "text-amber-600" : colors.text} ${getComparisonClass(metric.rawValue, metric.otherRawValue, metric.lowerIsBetter)}`}>
+          <div className={`metric-value ${metric.isWarning ? "text-amber-400" : colors.text} ${getComparisonClass(metric.rawValue, metric.otherRawValue, metric.lowerIsBetter)}`}>
             {metric.value}
           </div>
           <div className="metric-label mt-1">

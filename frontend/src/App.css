@@ -1,7 +1,8 @@
-/* OptiCompare App Styles */
+/* OptiCompare App Styles - Dark Theme */
 
 .App {
   min-height: 100vh;
+  background-color: #0a0a0a;
 }
 
 /* Metric value styling */
@@ -18,7 +19,7 @@
   font-family: 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 500;
-  color: #64748b;
+  color: #71717a;
   letter-spacing: 0.01em;
 }
 
@@ -33,27 +34,28 @@
 .section-title {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 700;
-  color: #1e293b;
+  color: #fafafa;
 }
 
 /* Custom input styling */
 .custom-input {
   font-family: 'Inter', sans-serif;
   font-size: 0.875rem;
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
+  background: #141414;
+  border: 1.5px solid #1f1f1f;
   border-radius: 10px;
   transition: all 0.2s ease;
+  color: #fafafa;
 }
 
 .custom-input:focus {
-  background: white;
+  background: #1a1a1a;
   border-color: #3b82f6;
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
 }
 
 .custom-input::placeholder {
-  color: #94a3b8;
+  color: #52525b;
 }
 
 /* Button hover effects */
@@ -68,8 +70,8 @@
 
 /* Chart container */
 .chart-container {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: #0f0f0f;
+  border: 1px solid #1f1f1f;
   border-radius: 12px;
 }
 
@@ -79,20 +81,20 @@
 }
 
 .route-row:hover {
-  background-color: #f8fafc;
+  background-color: #141414;
 }
 
 /* Comparison highlight */
 .comparison-better {
-  color: #059669;
+  color: #10b981;
 }
 
 .comparison-worse {
-  color: #dc2626;
+  color: #ef4444;
 }
 
 .comparison-equal {
-  color: #64748b;
+  color: #71717a;
 }
 
 /* Loading skeleton animation */
@@ -106,7 +108,7 @@
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background: linear-gradient(90deg, #141414 25%, #1f1f1f 50%, #141414 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -121,7 +123,7 @@
 }
 
 .partition-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #2a2a2a;
   border-radius: 3px;
 }
 

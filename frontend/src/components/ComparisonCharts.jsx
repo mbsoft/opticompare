@@ -98,8 +98,8 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
   const CustomTooltip = ({ active, payload, label }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-white border border-slate-200 rounded-lg p-3 shadow-lg">
-          <p className="text-xs text-slate-500 font-medium mb-2">{label}</p>
+        <div className="bg-[#141414] border border-[#1f1f1f] rounded-lg p-3 shadow-lg">
+          <p className="text-xs text-zinc-400 font-medium mb-2">{label}</p>
           {payload.map((entry, index) => (
             <p key={index} className="text-sm font-semibold" style={{ color: entry.color }}>
               {entry.name}: {typeof entry.value === 'number' ? entry.value.toFixed(2) : entry.value}
@@ -118,33 +118,33 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
     >
       {/* Overview Comparison */}
       <div className="comparison-section overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-3">
-          <div className="w-9 h-9 bg-amber-50 rounded-lg flex items-center justify-center">
-            <BarChart3 className="w-4.5 h-4.5 text-amber-600" />
+        <div className="px-5 py-4 border-b border-[#1f1f1f] flex items-center gap-3">
+          <div className="w-9 h-9 bg-amber-500/10 rounded-lg flex items-center justify-center">
+            <BarChart3 className="w-4.5 h-4.5 text-amber-400" />
           </div>
           <div>
             <h3 className="section-title text-base">
               Metrics Comparison
             </h3>
-            <p className="text-xs text-slate-400">
-              <span className="text-blue-500 font-medium">{labelA}</span>
+            <p className="text-xs text-zinc-500">
+              <span className="text-blue-400 font-medium">{labelA}</span>
               {" vs "}
-              <span className="text-purple-500 font-medium">{labelB}</span>
+              <span className="text-purple-400 font-medium">{labelB}</span>
             </p>
           </div>
         </div>
         <div className="p-5" data-testid="bar-chart-container">
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={barChartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#1f1f1f" />
               <XAxis 
                 dataKey="metric" 
-                tick={{ fill: '#64748b', fontSize: 12, fontFamily: 'Inter' }}
-                axisLine={{ stroke: '#e2e8f0' }}
+                tick={{ fill: '#71717a', fontSize: 12, fontFamily: 'Inter' }}
+                axisLine={{ stroke: '#1f1f1f' }}
               />
               <YAxis 
-                tick={{ fill: '#64748b', fontSize: 12, fontFamily: 'Inter' }}
-                axisLine={{ stroke: '#e2e8f0' }}
+                tick={{ fill: '#71717a', fontSize: 12, fontFamily: 'Inter' }}
+                axisLine={{ stroke: '#1f1f1f' }}
               />
               <Tooltip content={<CustomTooltip />} />
               <Legend 
@@ -174,15 +174,15 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
       {/* Route-wise Comparison */}
       {routeComparisonData.length > 0 && (
         <div className="comparison-section overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-3">
-            <div className="w-9 h-9 bg-emerald-50 rounded-lg flex items-center justify-center">
-              <Target className="w-4.5 h-4.5 text-emerald-600" />
+          <div className="px-5 py-4 border-b border-[#1f1f1f] flex items-center gap-3">
+            <div className="w-9 h-9 bg-emerald-500/10 rounded-lg flex items-center justify-center">
+              <Target className="w-4.5 h-4.5 text-emerald-400" />
             </div>
             <div>
               <h3 className="section-title text-base">
                 Route-wise Distance Comparison
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-zinc-500">
                 Distance in kilometers per route
               </p>
             </div>
@@ -190,16 +190,16 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
           <div className="p-5" data-testid="route-comparison-chart-container">
             <ResponsiveContainer width="100%" height={250}>
               <BarChart data={routeComparisonData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1f1f1f" />
                 <XAxis 
                   dataKey="route" 
-                  tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'Inter' }}
-                  axisLine={{ stroke: '#e2e8f0' }}
+                  tick={{ fill: '#71717a', fontSize: 11, fontFamily: 'Inter' }}
+                  axisLine={{ stroke: '#1f1f1f' }}
                 />
                 <YAxis 
-                  tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'Inter' }}
-                  axisLine={{ stroke: '#e2e8f0' }}
-                  label={{ value: 'km', angle: -90, position: 'insideLeft', fill: '#64748b', fontSize: 11 }}
+                  tick={{ fill: '#71717a', fontSize: 11, fontFamily: 'Inter' }}
+                  axisLine={{ stroke: '#1f1f1f' }}
+                  label={{ value: 'km', angle: -90, position: 'insideLeft', fill: '#71717a', fontSize: 11 }}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Legend 
@@ -229,15 +229,15 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
 
       {/* Radar Comparison */}
       <div className="comparison-section overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-100 flex items-center gap-3">
-          <div className="w-9 h-9 bg-indigo-50 rounded-lg flex items-center justify-center">
-            <Target className="w-4.5 h-4.5 text-indigo-600" />
+        <div className="px-5 py-4 border-b border-[#1f1f1f] flex items-center gap-3">
+          <div className="w-9 h-9 bg-indigo-500/10 rounded-lg flex items-center justify-center">
+            <Target className="w-4.5 h-4.5 text-indigo-400" />
           </div>
           <div>
             <h3 className="section-title text-base">
               Performance Overview
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-zinc-500">
               Normalized comparison (0-100 scale)
             </p>
           </div>
@@ -245,15 +245,15 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
         <div className="p-5 flex justify-center" data-testid="radar-chart-container">
           <ResponsiveContainer width="100%" height={350}>
             <RadarChart data={radarData}>
-              <PolarGrid stroke="#e2e8f0" />
+              <PolarGrid stroke="#1f1f1f" />
               <PolarAngleAxis 
                 dataKey="metric" 
-                tick={{ fill: '#64748b', fontSize: 12, fontFamily: 'Inter' }}
+                tick={{ fill: '#71717a', fontSize: 12, fontFamily: 'Inter' }}
               />
               <PolarRadiusAxis 
                 angle={30} 
                 domain={[0, 100]}
-                tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'Inter' }}
+                tick={{ fill: '#52525b', fontSize: 10, fontFamily: 'Inter' }}
               />
               <Radar
                 name={labelA}

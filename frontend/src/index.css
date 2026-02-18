@@ -5,29 +5,29 @@
 @tailwind utilities;
 
 :root {
-  --background: 220 20% 97%;
-  --foreground: 220 20% 10%;
-  --card: 0 0% 100%;
-  --card-foreground: 220 20% 10%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 220 20% 10%;
-  --primary: 230 80% 55%;
+  --background: 0 0% 4%;
+  --foreground: 0 0% 98%;
+  --card: 0 0% 6%;
+  --card-foreground: 0 0% 98%;
+  --popover: 0 0% 6%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 217 91% 60%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 280 60% 55%;
+  --secondary: 270 67% 47%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 220 15% 92%;
-  --muted-foreground: 220 10% 45%;
-  --accent: 160 70% 42%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 240 4% 46%;
+  --accent: 160 84% 39%;
   --accent-foreground: 0 0% 100%;
-  --destructive: 0 75% 55%;
+  --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --border: 220 15% 88%;
-  --input: 220 15% 88%;
-  --ring: 230 80% 55%;
+  --border: 0 0% 18%;
+  --input: 0 0% 18%;
+  --ring: 217 91% 60%;
   --radius: 0.75rem;
-  --chart-1: 230 80% 55%;
-  --chart-2: 280 60% 55%;
-  --chart-3: 160 70% 42%;
+  --chart-1: 217 91% 60%;
+  --chart-2: 270 67% 47%;
+  --chart-3: 160 84% 39%;
   --chart-4: 35 90% 55%;
   --chart-5: 350 75% 55%;
 }
@@ -40,8 +40,8 @@
 
 body {
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e8eef5 100%);
-  color: #1e293b;
+  background-color: #0a0a0a;
+  color: #fafafa;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
@@ -73,53 +73,53 @@ code, .font-mono {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0a0a0a;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #2a2a2a;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #3a3a3a;
 }
 
 /* Subtle pattern background */
 .pattern-bg {
   background-image: 
-    radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0);
+    radial-gradient(circle at 1px 1px, #1a1a1a 1px, transparent 0);
   background-size: 32px 32px;
 }
 
 /* Partition styles */
 .partition-a {
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.03) 0%, rgba(255, 255, 255, 1) 100%);
-  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.05) 0%, rgba(15, 15, 15, 1) 100%);
+  border: 1px solid #1f1f1f;
 }
 
 .partition-b {
-  background: linear-gradient(180deg, rgba(168, 85, 247, 0.03) 0%, rgba(255, 255, 255, 1) 100%);
-  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.05) 0%, rgba(15, 15, 15, 1) 100%);
+  border: 1px solid #1f1f1f;
 }
 
 /* Card hover effects */
 .card-hover {
   transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
 }
 
 .card-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
 }
 
 /* Glass effect header */
 .glass-header {
   backdrop-filter: blur(16px);
-  background: rgba(255, 255, 255, 0.85);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgba(10, 10, 10, 0.85);
+  border-bottom: 1px solid rgba(40, 40, 40, 0.8);
 }
 
 /* Button styles */
@@ -154,34 +154,34 @@ code, .font-mono {
 
 /* Metric card styles */
 .metric-card {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: #141414;
+  border: 1px solid #1f1f1f;
   border-radius: 12px;
   transition: all 0.2s ease;
 }
 
 .metric-card:hover {
-  border-color: #cbd5e1;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  border-color: #2a2a2a;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
 /* Comparison section */
 .comparison-section {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: #0f0f0f;
+  border: 1px solid #1f1f1f;
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 /* Badge styles */
 .badge-blue {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
-  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
 }
 
 .badge-purple {
-  background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
-  color: #7c3aed;
+  background: rgba(168, 85, 247, 0.15);
+  color: #c084fc;
 }
 
 /* Animation */

@@ -29,19 +29,19 @@ const ComparisonDashboard = () => {
     const percentDiff = valueB !== 0 ? ((diff / valueB) * 100).toFixed(1) : 0;
     
     if (Math.abs(diff) < 0.01) {
-      return { icon: Minus, color: "text-slate-400", text: "Equal" };
+      return { icon: Minus, color: "text-zinc-500", text: "Equal" };
     }
     
     if (lowerIsBetter) {
       if (diff < 0) {
-        return { icon: TrendingDown, color: "text-emerald-600", text: `${Math.abs(percentDiff)}% better` };
+        return { icon: TrendingDown, color: "text-emerald-400", text: `${Math.abs(percentDiff)}% better` };
       }
-      return { icon: TrendingUp, color: "text-red-500", text: `${Math.abs(percentDiff)}% worse` };
+      return { icon: TrendingUp, color: "text-red-400", text: `${Math.abs(percentDiff)}% worse` };
     } else {
       if (diff > 0) {
-        return { icon: TrendingUp, color: "text-emerald-600", text: `${Math.abs(percentDiff)}% better` };
+        return { icon: TrendingUp, color: "text-emerald-400", text: `${Math.abs(percentDiff)}% better` };
       }
-      return { icon: TrendingDown, color: "text-red-500", text: `${Math.abs(percentDiff)}% worse` };
+      return { icon: TrendingDown, color: "text-red-400", text: `${Math.abs(percentDiff)}% worse` };
     }
   };
 
@@ -50,7 +50,7 @@ const ComparisonDashboard = () => {
   const labelB = descriptionB || "Partition B";
 
   return (
-    <div className="min-h-screen pattern-bg" data-testid="comparison-dashboard">
+    <div className="min-h-screen bg-[#0a0a0a] pattern-bg" data-testid="comparison-dashboard">
       {/* Header */}
       <header className="glass-header sticky top-0 z-50 px-6 py-4" data-testid="dashboard-header">
         <div className="max-w-[1920px] mx-auto flex items-center justify-between">
@@ -59,19 +59,19 @@ const ComparisonDashboard = () => {
               <GitCompare className="w-5 h-5 text-white" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-800 tracking-tight">
+              <h1 className="text-xl font-bold text-white tracking-tight">
                 OptiCompare
               </h1>
-              <p className="text-xs text-slate-500 font-medium">
+              <p className="text-xs text-zinc-500 font-medium">
                 NextBillion.ai Optimization Comparison
               </p>
             </div>
           </div>
           
           {bothHaveData && (
-            <div className="flex items-center gap-2 px-4 py-2 bg-emerald-50 border border-emerald-200 rounded-full">
+            <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
               <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-              <span className="text-sm font-semibold text-emerald-700">
+              <span className="text-sm font-semibold text-emerald-400">
                 Comparison Active
               </span>
             </div>
@@ -88,13 +88,13 @@ const ComparisonDashboard = () => {
             data-testid="comparison-summary"
           >
             <div className="flex items-center gap-3 mb-5">
-              <Sparkles className="w-5 h-5 text-amber-500" />
+              <Sparkles className="w-5 h-5 text-amber-400" />
               <h2 className="section-title text-lg">
                 Quick Comparison
               </h2>
               <div className="flex items-center gap-2 ml-4">
                 <span className="description-badge badge-blue">{labelA}</span>
-                <span className="text-slate-400 text-sm">vs</span>
+                <span className="text-zinc-500 text-sm">vs</span>
                 <span className="description-badge badge-purple">{labelB}</span>
               </div>
             </div>
@@ -107,20 +107,20 @@ const ComparisonDashboard = () => {
               ].map((item) => {
                 const indicator = getComparisonIndicator(item.aVal, item.bVal, item.lowerBetter);
                 return (
-                  <div key={item.label} className="p-4 bg-slate-50 border border-slate-100 rounded-xl">
-                    <div className="text-xs text-slate-500 font-medium mb-3">
+                  <div key={item.label} className="p-4 bg-[#141414] border border-[#1f1f1f] rounded-xl">
+                    <div className="text-xs text-zinc-500 font-medium mb-3">
                       {item.label}
                     </div>
                     <div className="flex items-center justify-between">
                       <div className="text-sm font-semibold font-mono">
-                        <span className="text-blue-600">
+                        <span className="text-blue-400">
                           {item.formatter ? item.formatter(item.aVal) : (item.aVal?.toLocaleString() || 0)}
                         </span>
-                        <span className="text-slate-300 mx-2">vs</span>
-                        <span className="text-purple-600">
+                        <span className="text-zinc-600 mx-2">vs</span>
+                        <span className="text-purple-400">
                           {item.formatter ? item.formatter(item.bVal) : (item.bVal?.toLocaleString() || 0)}
                         </span>
-                        {item.unit && <span className="text-slate-400 ml-1 text-xs">{item.unit}</span>}
+                        {item.unit && <span className="text-zinc-500 ml-1 text-xs">{item.unit}</span>}
                       </div>
                       {indicator && (
                         <div className={`flex items-center gap-1 ${indicator.color}`}>
@@ -170,13 +170,13 @@ const ComparisonDashboard = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white/50 py-5 px-6">
+      <footer className="border-t border-[#1f1f1f] bg-[#0a0a0a]/50 py-5 px-6">
         <div className="max-w-[1920px] mx-auto flex items-center justify-between">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-zinc-600">
             NextBillion.ai Optimization Comparison Tool
           </p>
-          <p className="text-sm text-slate-400">
-            Built with <span className="font-semibold text-slate-600">OptiCompare</span>
+          <p className="text-sm text-zinc-600">
+            Built with <span className="font-semibold text-zinc-400">OptiCompare</span>
           </p>
         </div>
       </footer>

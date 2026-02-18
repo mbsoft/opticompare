@@ -23,25 +23,25 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
   const colorConfig = {
     blue: {
       gradient: "partition-a",
-      border: "border-blue-200",
-      borderHover: "hover:border-blue-300",
-      text: "text-blue-600",
-      textLight: "text-blue-500",
+      border: "border-blue-500/20",
+      borderHover: "hover:border-blue-500/30",
+      text: "text-blue-400",
+      textLight: "text-blue-400",
       bg: "bg-gradient-to-br from-blue-500 to-blue-600",
-      bgLight: "bg-blue-50",
-      ring: "focus:ring-blue-500/20 focus:border-blue-400",
+      bgLight: "bg-blue-500/10",
+      ring: "focus:ring-blue-500/20 focus:border-blue-500/50",
       btnClass: "btn-primary-a",
       badge: "badge-blue",
     },
     purple: {
       gradient: "partition-b",
-      border: "border-purple-200",
-      borderHover: "hover:border-purple-300",
-      text: "text-purple-600",
-      textLight: "text-purple-500",
+      border: "border-purple-500/20",
+      borderHover: "hover:border-purple-500/30",
+      text: "text-purple-400",
+      textLight: "text-purple-400",
       bg: "bg-gradient-to-br from-purple-500 to-purple-600",
-      bgLight: "bg-purple-50",
-      ring: "focus:ring-purple-500/20 focus:border-purple-400",
+      bgLight: "bg-purple-500/10",
+      ring: "focus:ring-purple-500/20 focus:border-purple-500/50",
       btnClass: "btn-primary-b",
       badge: "badge-purple",
     },
@@ -89,11 +89,11 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
 
   return (
     <div
-      className={`flex flex-col bg-white rounded-2xl shadow-sm overflow-hidden ${colors.gradient} card-hover`}
+      className={`flex flex-col bg-[#0f0f0f] rounded-2xl shadow-sm overflow-hidden ${colors.gradient} card-hover`}
       data-testid={`partition-container-${partitionId.toLowerCase()}`}
     >
       {/* Partition Header */}
-      <div className="px-5 py-4 flex items-center justify-between border-b border-slate-100">
+      <div className="px-5 py-4 flex items-center justify-between border-b border-[#1f1f1f]">
         <div className="flex items-center gap-3">
           <div className={`w-10 h-10 ${colors.bg} rounded-xl flex items-center justify-center shadow-lg`}>
             <span className="text-white font-bold text-sm">{partitionId}</span>
@@ -102,7 +102,7 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
             <h2 className={`partition-header text-base ${colors.text}`}>
               {description || `Partition ${partitionId}`}
             </h2>
-            <p className="text-xs text-slate-400 font-medium">
+            <p className="text-xs text-zinc-500 font-medium">
               {data ? "Results Loaded" : "Enter credentials to fetch"}
             </p>
           </div>
@@ -112,7 +112,7 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
             variant="ghost"
             size="sm"
             onClick={clearResults}
-            className="text-xs text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+            className="text-xs text-zinc-500 hover:text-white hover:bg-[#1f1f1f]"
             data-testid={`clear-button-partition-${partitionId.toLowerCase()}`}
           >
             Clear
@@ -121,10 +121,10 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
       </div>
 
       {/* Input Section */}
-      <div className="p-5 border-b border-slate-100 space-y-4">
+      <div className="p-5 border-b border-[#1f1f1f] space-y-4">
         {/* Description Field */}
         <div className="space-y-2">
-          <Label className="text-xs text-slate-500 font-medium flex items-center gap-2">
+          <Label className="text-xs text-zinc-500 font-medium flex items-center gap-2">
             <FileText className="w-3.5 h-3.5" />
             Description (Optional)
           </Label>
@@ -139,7 +139,7 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
 
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label className="text-xs text-slate-500 font-medium flex items-center gap-2">
+            <Label className="text-xs text-zinc-500 font-medium flex items-center gap-2">
               <Key className="w-3.5 h-3.5" />
               API Key
             </Label>
@@ -154,7 +154,7 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
           </div>
 
           <div className="space-y-2">
-            <Label className="text-xs text-slate-500 font-medium flex items-center gap-2">
+            <Label className="text-xs text-zinc-500 font-medium flex items-center gap-2">
               <Hash className="w-3.5 h-3.5" />
               Request ID
             </Label>
@@ -196,22 +196,22 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
             <div className="space-y-4" data-testid={`loading-skeleton-partition-${partitionId.toLowerCase()}`}>
               <div className="grid grid-cols-2 gap-3">
                 {[1, 2, 3, 4].map((i) => (
-                  <Skeleton key={i} className="h-24 bg-slate-100 rounded-xl" />
+                  <Skeleton key={i} className="h-24 bg-[#141414] rounded-xl" />
                 ))}
               </div>
-              <Skeleton className="h-40 bg-slate-100 rounded-xl" />
+              <Skeleton className="h-40 bg-[#141414] rounded-xl" />
             </div>
           )}
 
           {error && !loading && (
             <div 
-              className="flex items-start gap-3 p-4 bg-red-50 border border-red-100 rounded-xl"
+              className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-xl"
               data-testid={`error-message-partition-${partitionId.toLowerCase()}`}
             >
-              <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm text-red-700 font-semibold">Error Loading Results</p>
-                <p className="text-xs text-red-500 mt-1">{error}</p>
+                <p className="text-sm text-red-400 font-semibold">Error Loading Results</p>
+                <p className="text-xs text-red-400/70 mt-1">{error}</p>
               </div>
             </div>
           )}
@@ -224,8 +224,8 @@ const PartitionContainer = ({ partitionId, data, setData, otherData, primaryColo
               <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl ${colors.bgLight} flex items-center justify-center`}>
                 <Route className={`w-8 h-8 ${colors.textLight}`} />
               </div>
-              <p className="text-slate-600 font-semibold mb-1">No Results Yet</p>
-              <p className="text-slate-400 text-sm">
+              <p className="text-zinc-300 font-semibold mb-1">No Results Yet</p>
+              <p className="text-zinc-500 text-sm">
                 Enter your API key and Request ID to fetch optimization results
               </p>
             </div>
