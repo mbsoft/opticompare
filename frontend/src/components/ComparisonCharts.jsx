@@ -40,21 +40,6 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
     },
   ];
 
-  // Prepare route comparison data
-  const maxRoutes = Math.max(
-    dataA?.routes?.length || 0,
-    dataB?.routes?.length || 0
-  );
-
-  const routeComparisonData = [];
-  for (let i = 0; i < maxRoutes; i++) {
-    routeComparisonData.push({
-      route: `Route ${i + 1}`,
-      [`${labelA}`]: ((dataA?.routes?.[i]?.distance || 0) / 1000).toFixed(2),
-      [`${labelB}`]: ((dataB?.routes?.[i]?.distance || 0) / 1000).toFixed(2),
-    });
-  }
-
   // Normalize data for radar chart
   const normalizeValue = (value, maxValue) => {
     if (maxValue === 0) return 0;
@@ -170,62 +155,6 @@ const ComparisonCharts = ({ dataA, dataB, labelA, labelB }) => {
           </ResponsiveContainer>
         </div>
       </div>
-
-      {/* Route-wise Comparison */}
-      {routeComparisonData.length > 0 && (
-        <div className="comparison-section overflow-hidden">
-          <div className="px-5 py-4 border-b border-[#1f1f1f] flex items-center gap-3">
-            <div className="w-9 h-9 bg-emerald-500/10 rounded-lg flex items-center justify-center">
-              <Target className="w-4.5 h-4.5 text-emerald-400" />
-            </div>
-            <div>
-              <h3 className="section-title text-base">
-                Route-wise Distance Comparison
-              </h3>
-              <p className="text-xs text-zinc-500">
-                Distance in kilometers per route
-              </p>
-            </div>
-          </div>
-          <div className="p-5" data-testid="route-comparison-chart-container">
-            <ResponsiveContainer width="100%" height={250}>
-              <BarChart data={routeComparisonData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1f1f1f" />
-                <XAxis 
-                  dataKey="route" 
-                  tick={{ fill: '#71717a', fontSize: 11, fontFamily: 'Inter' }}
-                  axisLine={{ stroke: '#1f1f1f' }}
-                />
-                <YAxis 
-                  tick={{ fill: '#71717a', fontSize: 11, fontFamily: 'Inter' }}
-                  axisLine={{ stroke: '#1f1f1f' }}
-                  label={{ value: 'km', angle: -90, position: 'insideLeft', fill: '#71717a', fontSize: 11 }}
-                />
-                <Tooltip content={<CustomTooltip />} />
-                <Legend 
-                  wrapperStyle={{ 
-                    paddingTop: '15px',
-                    fontFamily: 'Inter',
-                    fontSize: '12px'
-                  }}
-                />
-                <Bar 
-                  dataKey={labelA}
-                  fill="#3b82f6" 
-                  radius={[4, 4, 0, 0]}
-                  maxBarSize={40}
-                />
-                <Bar 
-                  dataKey={labelB}
-                  fill="#a855f7" 
-                  radius={[4, 4, 0, 0]}
-                  maxBarSize={40}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      )}
 
       {/* Radar Comparison */}
       <div className="comparison-section overflow-hidden">
